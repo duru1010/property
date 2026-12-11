@@ -27,22 +27,6 @@
 }
 
 /* =========================================================
-   REDUCED / CENTERED PAGE WIDTH
-   ========================================================= */
-#root {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
-  border-inline: none !important;
-  min-height: 100svh;
-}
-
-header .max-w-7xl,
-main.max-w-7xl {
-  max-width: 960px !important;
-}
-
-/* =========================================================
    ARCHITECTURAL CANVAS & LUXURY SURFACES
    ========================================================= */
 .bg-slate-50 {
@@ -207,7 +191,6 @@ button:active:not(:disabled) {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--zb-gold);
 }
-
 /* =========================================================
    COMPACT BOX & INPUT SIZING ACROSS ENTIRE PORTAL
    ========================================================= */
