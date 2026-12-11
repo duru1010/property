@@ -20,7 +20,7 @@ const STEPS = [
 ];
 
 const SUB_TYPES_BY_CATEGORY = {
-  Residential: ['Apartment', 'Independent House', 'Villa', 'Builder Floor', 'Studio', 'Penthouse'],
+  Residential: ['Apartment / flat', 'Independent House', 'Villa', 'Builder Floor', 'Studio', 'Penthouse'],
   Commercial: ['Office Space', 'Retail Shop', 'Showroom', 'Co-working Space'],
   Industrial: ['Warehouse', 'Industrial Shed', 'Factory'],
   'Land or Plot': ['Residential Plot', 'Commercial Land', 'Agricultural Land'],
