@@ -1,113 +1,193 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --zb-maroon: #731A15;
+  --zb-maroon-deep: #4E100C;
+  --zb-gold: #9B7B34;
+  --zb-gold-bright: #C6A14A;
+  --zb-cream: #FAF7F2;
+  --zb-cream-card: #FFFDF9;
+  --zb-slate: #3A3D3E;
+  --zb-border: #E8DFD1;
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--zb-cream);
+    color: var(--zb-slate);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  h1, h2 {
+    letter-spacing: -0.02em;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* =========================================================
+   ARCHITECTURAL CANVAS & LUXURY SURFACES
+   ========================================================= */
+.bg-slate-50 {
+  background-color: var(--zb-cream) !important;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(155, 123, 52, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(115, 26, 21, 0.06) 0px, transparent 45%) !important;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+header.sticky {
+  background: rgba(255, 253, 249, 0.92) !important;
+  backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(155, 123, 52, 0.28) !important;
+  box-shadow: 0 4px 20px -6px rgba(78, 16, 12, 0.08) !important;
 }
 
-body {
-  margin: 0;
+/* Elevated White Cards with Subtle Gold-Warm Borders */
+.bg-white.rounded-3xl,
+.bg-white.rounded-2xl {
+  background-color: var(--zb-cream-card) !important;
+  border-color: var(--zb-border) !important;
+  box-shadow:
+    0 12px 32px -12px rgba(78, 16, 12, 0.08),
+    0 2px 6px -1px rgba(155, 123, 52, 0.06) !important;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* =========================================================
+   PRIMARY MAROON & ANTIQUE GOLD BRAND ACCENTS
+   ========================================================= */
+.bg-indigo-600,
+.bg-emerald-600 {
+  background: linear-gradient(135deg, #821F19 0%, #631410 100%) !important;
+  box-shadow: 0 6px 16px -4px rgba(115, 26, 21, 0.38) !important;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.hover\:bg-indigo-700:hover,
+.hover\:bg-emerald-700:hover {
+  background: linear-gradient(135deg, #631410 0%, #480D0A 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -4px rgba(115, 26, 21, 0.45) !important;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.bg-indigo-50,
+.bg-emerald-50 {
+  background: linear-gradient(180deg, #FBF6EC 0%, #F6ECDA 100%) !important;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.bg-indigo-100,
+.bg-emerald-100,
+.hover\:bg-indigo-100:hover {
+  background-color: #EFE0C4 !important;
+}
+
+.text-indigo-600,
+.text-indigo-700,
+.text-indigo-800,
+.text-indigo-900 {
+  color: var(--zb-maroon) !important;
+}
+
+.text-emerald-600,
+.text-emerald-700,
+.text-emerald-800,
+.text-indigo-300 {
+  color: var(--zb-gold) !important;
+}
+
+.text-indigo-100,
+.text-emerald-50 {
+  color: #F7E8C8 !important;
+}
+
+.border-indigo-600,
+.border-indigo-500 {
+  border-color: var(--zb-maroon) !important;
+}
+
+.border-indigo-100,
+.border-indigo-200,
+.border-indigo-300,
+.border-emerald-100,
+.border-emerald-200,
+.hover\:border-indigo-300:hover {
+  border-color: rgba(155, 123, 52, 0.45) !important;
+}
+
+/* =========================================================
+   TACTILE INPUTS, SELECTS & PILL BUTTONS
+   ========================================================= */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="url"],
+select,
+textarea {
+  background-color: #FFFFFF !important;
+  border-color: #DDD2C0 !important;
+  color: #2B2D2E !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--zb-gold) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--zb-maroon) !important;
+  box-shadow: 0 0 0 3.5px rgba(155, 123, 52, 0.22) !important;
+  outline: none !important;
+}
+
+/* Interactive Pill & Card Hover Lift */
+button {
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* =========================================================
+   LUXURY WFH SCORECARD & CONFIRMATION BANNER
+   ========================================================= */
+.from-slate-900.via-slate-800.to-indigo-950,
+.from-emerald-600.to-teal-600 {
+  background: linear-gradient(145deg, #2D0C0A 0%, #6A1712 58%, #8E6E2B 100%) !important;
+  border: 1px solid rgba(229, 193, 108, 0.35) !important;
+  box-shadow: 0 16px 34px -10px rgba(78, 16, 12, 0.45) !important;
+}
+
+.from-emerald-400.to-teal-300 {
+  background: linear-gradient(90deg, #B58F3D 0%, #F1D384 100%) !important;
+}
+
+.text-emerald-300 {
+  color: #F6DC96 !important;
+}
+
+/* Custom Warm Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--zb-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBBBA0;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--zb-gold);
 }
