@@ -669,7 +669,7 @@ export default function App() {
                       I want to list this property for *
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {['For Sale', 'For Rent/Lease',  'PG or Co-living'].map((type) => (
+                      {['For Sale', 'For Rent / Lease',  'PG or Co-living'].map((type) => (
                         <button
                           key={type}
                           type="button"
@@ -1467,92 +1467,7 @@ export default function App() {
 
                   {/* LOAN BUILDER SECTION */}
                   <div className="pt-5 border-t border-[#E8DFD1]">
-                    <div className="bg-[#FAF7F2] border border-[#DFC99B] rounded-2xl p-5 sm:p-6 space-y-5">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9B7B34]">
-                            <Calculator className="w-3.5 h-3.5" /> Loan Builder
-                          </span>
-                          <h3 className="text-lg font-bold text-[#731A15] mt-0.5">
-                            Home Loan & EMI Builder
-                          </h3>
-                        </div>
-                        <span className="text-xs font-semibold text-[#4A4D4E] bg-white px-3 py-1 rounded-full border border-[#E8DFD1]">
-                          Instant Estimate
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                          <label className="block text-xs font-semibold text-[#4A4D4E] mb-1.5">
-                            Loan Amount (₹)
-                          </label>
-                          <input
-                            type="number"
-                            min="0"
-                            step="100000"
-                            value={formData.loanAmount}
-                            onChange={(e) => updateField('loanAmount', e.target.value)}
-                            className="w-full rounded-xl border border-[#DDD2C0] bg-white px-3.5 py-2.5 text-sm font-semibold"
-                          />
-                          <span className="text-[11px] text-[#9B7B34] font-semibold mt-1 block">
-                            {formatCurrency(formData.loanAmount)}
-                          </span>
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-[#4A4D4E] mb-1.5">
-                            Interest Rate (% p.a.)
-                          </label>
-                          <input
-                            type="number"
-                            min="1"
-                            max="25"
-                            step="0.1"
-                            value={formData.loanInterestRate}
-                            onChange={(e) => updateField('loanInterestRate', e.target.value)}
-                            className="w-full rounded-xl border border-[#DDD2C0] bg-white px-3.5 py-2.5 text-sm font-semibold"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-[#4A4D4E] mb-1.5">
-                            Tenure (Years)
-                          </label>
-                          <input
-                            type="number"
-                            min="1"
-                            max="35"
-                            value={formData.loanTenureYears}
-                            onChange={(e) => updateField('loanTenureYears', e.target.value)}
-                            className="w-full rounded-xl border border-[#DDD2C0] bg-white px-3.5 py-2.5 text-sm font-semibold"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                        <div className="bg-white p-4 rounded-xl border border-[#DFC99B]">
-                          <span className="text-xs text-[#4A4D4E] block">Estimated Monthly EMI</span>
-                          <span className="text-xl font-extrabold text-[#731A15]">
-                            {formatCurrency(loanSummary.emi)}
-                            <span className="text-xs font-normal text-[#4A4D4E]"> / mo</span>
-                          </span>
-                        </div>
-                        <div className="bg-white p-4 rounded-xl border border-[#E8DFD1]">
-                          <span className="text-xs text-[#4A4D4E] block">Total Interest</span>
-                          <span className="text-base font-bold text-[#9B7B34]">
-                            {formatCurrency(loanSummary.totalInterest)}
-                          </span>
-                        </div>
-                        <div className="bg-white p-4 rounded-xl border border-[#E8DFD1]">
-                          <span className="text-xs text-[#4A4D4E] block">Total Payable</span>
-                          <span className="text-base font-bold text-[#3A3D3E]">
-                            {formatCurrency(loanSummary.totalPayable)}
-                          </span>
-                        </div>
-                      </div>
                     </div>
-                  </div>
                 </div>
               )}
 
